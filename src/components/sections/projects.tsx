@@ -38,6 +38,11 @@ function Details({ project }: { project: Project }) {
     <div className="flex flex-col">
       <p className="font-mono text-xs tracking-[0.2em] text-sky-300 uppercase">{project.tagline}</p>
       <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{project.name}</h3>
+      {project.role ? (
+        <p className="mt-2 text-sm text-zinc-300">
+          <span className="text-zinc-400">Role:</span> {project.role}
+        </p>
+      ) : null}
       <ul className="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-zinc-300">
         {project.points.map((p) => (
           <li key={p} className="flex gap-3">

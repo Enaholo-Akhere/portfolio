@@ -105,6 +105,8 @@ export type Project = {
   tagline: string;
   stack: string[];
   points: string[];
+  /** My role, when it wasn't a solo project. */
+  role?: string;
   screenshots?: Screenshot[];
   /** Public link, only when the project is live and shareable. */
   url?: string;
@@ -146,11 +148,12 @@ export const projects: Project[] = [
   {
     name: "Yummy You",
     tagline: "Food ordering & delivery website",
+    role: "Frontend developer",
     stack: ["Next.js", "React", "Vercel"],
     points: [
-      "Marketing and ordering site for a food delivery service in Benin City and Ekpoma, Edo State.",
-      "Featured menu, delivery-coverage zones, a three-step ordering guide, FAQ and app download sections.",
-      "Optimised images with next/image and a warm, appetite-first visual design.",
+      "Built the frontend of the marketing and ordering site for a food delivery service in Benin City and Ekpoma, Edo State.",
+      "Responsive pages for the featured menu, delivery-coverage zones, a three-step ordering guide, FAQ and app downloads.",
+      "Optimised images with next/image to keep a photo-heavy page fast.",
     ],
     screenshots: [
       { src: "yummyyou-home", alt: "Yummy You home page: “Your Favorite Meals Just The Way You Like Them” beside a plate of jollof rice and chicken" },
