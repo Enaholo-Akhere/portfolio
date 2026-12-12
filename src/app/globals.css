@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* Design tokens                                                              */
+/* -------------------------------------------------------------------------- */
+:root {
+  --background: #07070a;
+  --surface: #0e0e13;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa; /* zinc-400: 7.9:1 on --background */
+  --border: rgb(255 255 255 / 0.09);
+  --accent-from: #a78bfa; /* violet-400 */
+  --accent-via: #38bdf8; /* sky-400 */
+  --accent-to: #f472b6; /* pink-400 */
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Looping animations only touch transform/opacity so they stay on the
+     compositor. The shimmer text repaints, so it runs a few times and stops. */
+  --animate-gradient-fade: gradient-fade 6s ease-in-out infinite alternate;
+  --animate-shimmer-text: shimmer-text 4s ease-in-out 3 1s both;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-meteor: meteor 5s linear infinite;
+  --animate-spin-beam: spin-beam var(--beam-duration, 8s) linear infinite;
+  --animate-shimmer-sweep: shimmer-sweep 3.2s ease-in-out infinite;
+  --animate-grid-cell: grid-cell 2.4s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes gradient-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer-text {
+    0%, 100% { background-position: calc(-100% - var(--shimmer-width)) 0; }
+    50% { background-position: calc(100% + var(--shimmer-width)) 0; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes meteor {
+    0% { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: rotate(var(--angle)) translateX(-500px); opacity: 0; }
+  }
+  @keyframes spin-beam {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes shimmer-sweep {
+    0% { transform: translateX(0) skewX(-12deg); }
+    60%, 100% { transform: translateX(400%) skewX(-12deg); }
+  }
+  @keyframes grid-cell {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.9); }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                        */
+/* -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(167 139 250 / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-via);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Zero-JS motion primitives                                                   */
+/* -------------------------------------------------------------------------- */
+
+/* Scroll progress bar, driven by a scroll timeline. */
+.scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes grow-x {
+  to { transform: scaleX(1); }
+}
+
+/* Scroll reveal, driven by a view timeline. Content is
+   fully visible when the browser lacks support or the user prefers reduced
+   motion, so nothing depends on it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: blur-fade-in linear both;
+      animation-timeline: view();
+      /* A fixed 220px of scroll, not a % of the element: tall cards on
+         phones would otherwise stay blurred while being read. */
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+@keyframes blur-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* One-shot entrance used in the hero (not on the LCP heading). */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: blur-fade-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0s);
+  }
+}
+
+/* Count-up numbers using a registered custom property
+   and a CSS counter instead of requestAnimationFrame. */
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.ticker {
+  --num: var(--target);
+  counter-reset: num var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.ticker::before {
+  content: counter(num);
+}
+/* Only scroll-driven: browsers without view timelines show the final value. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker {
+      animation: count-up linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes count-up {
+  from { --num: 0; }
+  to { --num: var(--target); }
+}
+
+/* Spotlight cards: the gradient follows --mx/--my, set by
+   components/ui/spotlight.tsx. */
+.spotlight {
+  --mx: -400px;
+  --my: -400px;
+  background:
+    linear-gradient(var(--surface) 0 0) padding-box,
+    radial-gradient(
+        320px circle at var(--mx) var(--my),
+        var(--accent-from),
+        var(--accent-via) 35%,
+        var(--border) 100%
+      )
+      border-box;
+  border: 1px solid transparent;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgb(167 139 250 / 0.12),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker {
+    animation: none !important;
+  }
+}
