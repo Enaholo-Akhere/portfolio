@@ -34,6 +34,7 @@
   --animate-shimmer-sweep: shimmer-sweep 3.2s ease-in-out infinite;
   --animate-grid-cell: grid-cell 2.4s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-crossfade: crossfade 10s ease-in-out infinite;
 
   @keyframes gradient-fade {
     from { opacity: 0; }
@@ -63,6 +64,11 @@
   @keyframes grid-cell {
     from { transform: translateY(0); }
     to { transform: translateY(60px); }
+  }
+  @keyframes crossfade {
+    0%, 40% { opacity: 0; }
+    50%, 90% { opacity: 1; }
+    100% { opacity: 0; }
   }
   @keyframes pulse-ring {
     0%, 100% { opacity: 1; transform: scale(1); }

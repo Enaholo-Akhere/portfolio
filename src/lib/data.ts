@@ -94,11 +94,23 @@ export const experience: Job[] = [
   },
 ];
 
+export type Screenshot = {
+  /** Base name in public/projects, without the width/extension suffix. */
+  src: string;
+  alt: string;
+};
+
 export type Project = {
   name: string;
   tagline: string;
   stack: string[];
   points: string[];
+  screenshots?: Screenshot[];
+  /** Public link, only when the project is live and shareable. */
+  url?: string;
+  /** Short status shown instead of a link, e.g. "Launching soon". */
+  status?: string;
+  privateCode?: boolean;
 };
 
 export const projects: Project[] = [
@@ -122,7 +134,28 @@ export const projects: Project[] = [
       "Real-time 1:1 patient–doctor messaging with Socket.IO and a MongoDB data model, secured by JWT socket middleware.",
       "Dual-provider payments — Stripe internationally, Flutterwave for Africa — with IP-based routing, currency conversion and webhooks.",
       "JWT RS256 auth with audience validation and silent token refresh; deployed on Netlify, Render and MongoDB Atlas.",
+      "Free AI health assistant for general questions, grounded in MedlinePlus, that points patients to the right kind of doctor.",
     ],
+    screenshots: [
+      { src: "careconnect-home", alt: "CareConnect home page: “Expert Consultation Without Leaving Home” with booking call to action" },
+      { src: "careconnect-services", alt: "CareConnect services page showing video and chat consultations, the AI health assistant and specialist search" },
+    ],
+    status: "Launching soon",
+    privateCode: true,
+  },
+  {
+    name: "Yummy You",
+    tagline: "Food ordering & delivery website",
+    stack: ["Next.js", "React", "Vercel"],
+    points: [
+      "Marketing and ordering site for a food delivery service in Benin City and Ekpoma, Edo State.",
+      "Featured menu, delivery-coverage zones, a three-step ordering guide, FAQ and app download sections.",
+      "Optimised images with next/image and a warm, appetite-first visual design.",
+    ],
+    screenshots: [
+      { src: "yummyyou-home", alt: "Yummy You home page: “Your Favorite Meals Just The Way You Like Them” beside a plate of jollof rice and chicken" },
+    ],
+    url: "https://yummyyou-landing-page.vercel.app",
   },
   {
     name: "Cool Ride",
