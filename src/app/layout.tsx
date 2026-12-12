@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 const title = `${profile.name} — ${profile.role}`;
 const description =
-  "Senior full-stack software engineer with 7+ years building fast, accessible web and mobile products with React, Next.js, TypeScript and Node.js. Frontend lead on Nigeria’s NEMSAS emergency medical platform.";
+  "Senior full-stack software engineer with 7+ years building web, mobile and backend systems with React, Next.js, React Native, Node.js and TypeScript. Frontend lead on Nigeria’s NEMSAS emergency medical platform.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

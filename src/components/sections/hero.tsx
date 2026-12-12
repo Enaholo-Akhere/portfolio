@@ -39,12 +39,13 @@ export function Hero() {
           className="mt-7 max-w-4xl text-[clamp(2.6rem,7.5vw,5.75rem)] leading-[1.02] font-semibold tracking-tighter text-balance"
         >
           Hi, I’m <GradientText>Enaholo</GradientText>.
-          <span className="block text-zinc-300">I build fast, accessible products for the web.</span>
+          <span className="block text-zinc-300">I build products end to end: web, mobile and backend.</span>
         </h1>
 
         <p className="enter mt-7 max-w-2xl text-lg leading-relaxed text-zinc-300 text-pretty" style={d(0.15)}>
-          {profile.role} with 7+ years across React, Next.js, TypeScript and Node.js — from real-time
-          healthcare platforms to Nigeria’s national emergency medical services system.
+          {profile.role} with 7+ years shipping React and Next.js frontends, React Native apps, and Node.js
+          APIs on PostgreSQL and MongoDB — from real-time healthcare platforms to Nigeria’s national
+          emergency medical services system.
         </p>
 
         <div className="enter mt-9 flex flex-wrap items-center gap-3" style={d(0.3)}>

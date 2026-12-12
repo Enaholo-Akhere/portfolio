@@ -16,7 +16,7 @@ function Meta({ project }: { project: Project }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-transform hover:scale-[1.03]"
         >
-          Visit site <ArrowUpRightIcon width={14} height={14} />
+          View site <ArrowUpRightIcon width={14} height={14} />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ) : null}

@@ -142,8 +142,7 @@ export const projects: Project[] = [
       { src: "careconnect-home", alt: "CareConnect home page: “Expert Consultation Without Leaving Home” with booking call to action" },
       { src: "careconnect-services", alt: "CareConnect services page showing video and chat consultations, the AI health assistant and specialist search" },
     ],
-    status: "Launching soon",
-    privateCode: true,
+    url: "https://care-connect-ena.netlify.app",
   },
   {
     name: "Yummy You",
