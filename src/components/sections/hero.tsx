@@ -14,7 +14,7 @@ import {
 
 const d = (s: number) => ({ "--delay": `${s}s` }) as CSSProperties;
 
-const Hero = () => {
+export const Hero = () => {
   return (
     <section
       id="top"
@@ -110,5 +110,3 @@ const Hero = () => {
     </section>
   );
 };
-
-export default Hero;
