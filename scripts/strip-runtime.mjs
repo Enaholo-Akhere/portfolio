@@ -42,16 +42,18 @@ for (const file of files) {
     // Inline bootstrap + flight data
     .replace(/<script\b[^>]*>(?:(?!<\/script>)[\s\S])*?(?:__next_f|TURBOPACK|\$RC|\$RS)(?:(?!<\/script>)[\s\S])*<\/script>/g, "");
 
-  if (/\/_next\/static\/chunks\/[^"]+\.js/.test(after)) {
+  if (/<script\b[^>]*\bsrc="[^"]*\/_next\/[^"]+\.js/.test(after)) {
     throw new Error(`strip-runtime: a runtime script survived in ${file}`);
   }
   saved += before.length - after.length;
   await writeFile(file, after);
 }
 
-// The JS chunks themselves are no longer referenced by any page.
-for (const file of await walk(join(OUT, "_next", "static", "chunks"))) {
-  if (file.endsWith(".js")) await rm(file);
+// The JS chunks are no longer referenced by any page. Where they end up
+// depends on the platform (Vercel's build moves them), so look everywhere
+// under _next instead of assuming static/chunks exists.
+for (const file of files) {
+  if (file.includes(`${join(OUT, "_next")}/`) && file.endsWith(".js")) await rm(file);
 }
 
 console.log(`strip-runtime: removed ${(saved / 1024).toFixed(1)} KB of inline runtime from HTML`);
